@@ -1,0 +1,8 @@
+component,match,kg,source,note
+disk,3.5,0.57,WD Red Plus 4TB (WD40EFPX) 570g — retailer specs,HDD 3.5 típico
+disk,"hdd,2.5",0.09,WD Blue 1TB 2.5in (WD10SPZX) 0.09kg — retailer specs,HDD 2.5 típico
+disk,"ssd,2.5",0.045,Samsung 870 EVO ~45g — retailer specs,SSD 2.5 SATA típico
+disk,m.2,0.008,Samsung 970 EVO Max 8g — specs,M.2 2280 típico
+disk,nvme,0.008,Samsung 970 EVO Max 8g — specs,supõe M.2 (U.2 diverge)
+disk,ssd,0.045,Samsung 870 EVO ~45g — retailer specs,supõe 2.5 SATA
+ram,ddr,0.025,Micron RDIMM net 0.025kg — specs,DIMM servidor típico 20-40g; SODIMM diverge

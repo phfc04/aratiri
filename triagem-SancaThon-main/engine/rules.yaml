@@ -1,0 +1,218 @@
+# Triagem verdict rules v1. Transparent and tweakable: edit numbers/text,
+# re-run the engine, verdicts change. First matching rule per target wins.
+# Condition fields are dotted paths into the part data (see engine/README).
+# Values starting with $ resolve from thresholds below.
+# Reason {placeholders} resolve from part data, then thresholds.
+
+version: 1
+
+thresholds:
+  disk_hours_max: 40000
+  hdd_hours_max: 30000
+  disk_hours_warn: 20000
+  hdd_hours_warn: 15000
+  ssd_wear_max_pct: 80
+
+rules:
+  # ---------------- disks ----------------
+  - id: R-DISK-01
+    target: disk
+    all:
+      - {field: smart.parsed, op: ne, value: true}
+    fate: testar
+    reason: "sem dados SMART íntegros (smartctl indisponível ou disco sem suporte)"
+    caveats:
+      - "diagnóstico pendente: interrogar com smartctl antes de decidir"
+
+  - id: R-DISK-02
+    target: disk
+    any:
+      - [{field: smart.passed, op: eq, value: false}]
+      - [{field: smart.exit_status, op: bit_set, value: 3}]
+    fate: reciclar
+    reason: "SMART indica falha (passed={smart.passed}, exit_status={smart.exit_status})"
+
+  - id: R-DISK-03
+    target: disk
+    any:
+      - [{field: smart.reallocated_sectors, op: gt, value: 0}]
+      - [{field: smart.pending_sectors, op: gt, value: 0}]
+    fate: reciclar
+    reason: "setores defeituosos: realocados={smart.reallocated_sectors} pendentes={smart.pending_sectors}"
+
+  - id: R-DISK-04
+    target: disk
+    all:
+      - {field: smart.percentage_used, op: gte, value: $ssd_wear_max_pct}
+    fate: reciclar
+    reason: "desgaste de {smart.percentage_used}% atingiu o limite ({ssd_wear_max_pct}%)"
+
+  - id: R-DISK-05a
+    target: disk
+    all:
+      - {field: type, op: eq, value: hdd}
+      - {field: smart.power_on_hours, op: gt, value: $hdd_hours_max}
+    fate: reciclar
+    reason: "HDD com {smart.power_on_hours}h, acima do limite ({hdd_hours_max}h): risco elevado"
+
+  - id: R-DISK-05b
+    target: disk
+    all:
+      - {field: type, op: ne, value: hdd}
+      - {field: smart.power_on_hours, op: gt, value: $disk_hours_max}
+    fate: reciclar
+    reason: "disco com {smart.power_on_hours}h, acima do limite ({disk_hours_max}h): risco elevado"
+
+  - id: R-DISK-07
+    target: disk
+    all:
+      - {field: smart.media_errors, op: gt, value: 0}
+    fate: reciclar
+    reason: "erros de mídia incorrigíveis: {smart.media_errors}"
+
+  - id: R-DISK-08
+    target: disk
+    all:
+      - {field: smart.exit_status, op: bit_set, value: 7}
+    fate: reciclar
+    reason: "log de self-test contém falhas (bit 7 do exit_status={smart.exit_status})"
+
+  - id: R-DISK-06
+    target: disk
+    all:
+      - {field: smart.error_log_count, op: gt, value: 0}
+    fate: revender
+    reason: "funcional, mas log de erros não vazio ({smart.error_log_count} registros)"
+    caveats:
+      - "investigar o log de erros antes da revenda"
+
+  - id: R-DISK-09a
+    target: disk
+    all:
+      - {field: type, op: eq, value: hdd}
+      - {field: smart.power_on_hours, op: gt, value: $hdd_hours_warn}
+    fate: revender
+    reason: "HDD saudável com uso elevado ({smart.power_on_hours}h)"
+
+  - id: R-DISK-09b
+    target: disk
+    all:
+      - {field: type, op: ne, value: hdd}
+      - {field: smart.power_on_hours, op: gt, value: $disk_hours_warn}
+    fate: revender
+    reason: "saudável, com uso elevado ({smart.power_on_hours}h)"
+
+  - id: R-DISK-10
+    target: disk
+    all:
+      - {field: smart.passed, op: eq, value: true}
+    fate: reusar
+    reason: "SMART íntegro ({smart.power_on_hours}h de uso)"
+
+  - id: R-DISK-99
+    target: disk
+    fate: testar
+    reason: "caso não coberto pelas regras (passed={smart.passed})"
+
+  # ---------------- RAM ----------------
+  - id: R-RAM-01
+    target: ram
+    any:
+      - [{field: size_mb, op: missing}]
+      - [{field: type, op: missing}]
+    fate: testar
+    reason: "módulo sem identificação completa"
+
+  - id: R-RAM-02e
+    target: ram
+    all:
+      - {field: ecc, op: eq, value: true}
+    fate: revender
+    reason: "{type} {size_gb}GB {speed_mts}MT/s ECC ({slot})"
+    caveats:
+      - "integridade não testada no MVP (sem memtest); validar antes da revenda"
+
+  - id: R-RAM-02
+    target: ram
+    fate: revender
+    reason: "{type} {size_gb}GB {speed_mts}MT/s ({slot})"
+    caveats:
+      - "integridade não testada no MVP (sem memtest); validar antes da revenda"
+
+  - id: R-RAM-99
+    target: ram
+    fate: testar
+    reason: "caso não coberto pelas regras"
+
+  # ---------------- CPU ----------------
+  - id: R-CPU-01
+    target: cpu
+    any:
+      - [{field: model, op: missing}]
+      - [{field: threads, op: missing}]
+    fate: testar
+    reason: "CPU não identificada"
+
+  - id: R-CPU-02
+    target: cpu
+    fate: reusar
+    reason: "máquina inicializou: CPU funcional ({model}, {cores}c/{threads}t)"
+    caveats:
+      - "estresse e temperatura não testados no MVP"
+
+  - id: R-CPU-99
+    target: cpu
+    fate: testar
+    reason: "caso não coberto pelas regras"
+
+  # ---------------- motherboard ----------------
+  - id: R-BOARD-01
+    target: motherboard
+    any:
+      - [{field: product, op: missing}]
+    fate: testar
+    reason: "placa-mãe não identificada"
+
+  - id: R-BOARD-02
+    target: motherboard
+    fate: reusar
+    reason: "máquina inicializou: placa funcional ({manufacturer} {product})"
+
+  - id: R-BOARD-99
+    target: motherboard
+    fate: testar
+    reason: "caso não coberto pelas regras"
+
+  # ---------------- machine ----------------
+  - id: R-M-00
+    target: machine
+    all:
+      - {field: total, op: eq, value: 0}
+    fate: pendente
+    reason: "sem peças diagnosticadas"
+
+  - id: R-M-01
+    target: machine
+    all:
+      - {field: counts.reciclar, op: gt, value: 0}
+    fate: desmontar
+    reason: "{counts.reciclar} peça(s) para reciclagem: separar os fluxos"
+
+  - id: R-M-02
+    target: machine
+    all:
+      - {field: counts.testar, op: gt, value: 0}
+    fate: pendente
+    reason: "{counts.testar} peça(s) sem diagnóstico"
+
+  - id: R-M-03
+    target: machine
+    all:
+      - {field: counts.revender, op: eq, value: 0}
+    fate: reusar_inteira
+    reason: "todas as {total} peças aptas a reuso direto"
+
+  - id: R-M-99
+    target: machine
+    fate: desmontar
+    reason: "peças saudáveis em fluxos distintos (reuso + revenda)"

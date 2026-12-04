@@ -1,0 +1,6 @@
+{
+  "hostname": "mock-wsl-partial",
+  "architecture": "x86_64",
+  "captured_at": "2026-10-17T14:22:16Z",
+  "note": "captured on WSL (lshw+lsblk real, dmidecode/smartctl absent); identifiers redacted"
+}

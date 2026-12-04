@@ -1,0 +1,41 @@
+{
+   "blockdevices": [
+      {
+         "name": "sda",
+         "pkname": null,
+         "size": 374251520,
+         "type": "disk",
+         "tran": null,
+         "rota": true,
+         "model": "Virtual Disk",
+         "serial": "REDACTED"
+      },{
+         "name": "sdb",
+         "pkname": null,
+         "size": 167149568,
+         "type": "disk",
+         "tran": null,
+         "rota": true,
+         "model": "Virtual Disk",
+         "serial": "REDACTED"
+      },{
+         "name": "sdc",
+         "pkname": null,
+         "size": 2147487744,
+         "type": "disk",
+         "tran": null,
+         "rota": true,
+         "model": "Virtual Disk",
+         "serial": "REDACTED"
+      },{
+         "name": "sdd",
+         "pkname": null,
+         "size": 1099511627776,
+         "type": "disk",
+         "tran": null,
+         "rota": true,
+         "model": "Virtual Disk",
+         "serial": "REDACTED"
+      }
+   ]
+}

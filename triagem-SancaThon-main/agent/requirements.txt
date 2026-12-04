@@ -1,0 +1,3 @@
+# Triagem agent: Python 3 stdlib only, no third-party dependencies.
+# This file intentionally installs nothing; it documents that the
+# collector runs on a bare live USB without pip.

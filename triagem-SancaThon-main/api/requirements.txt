@@ -1,0 +1,4 @@
+fastapi
+uvicorn
+pyyaml  # verdict engine judges every ingested report
+httpx  # only for TestClient-based tests; the server needs fastapi+uvicorn

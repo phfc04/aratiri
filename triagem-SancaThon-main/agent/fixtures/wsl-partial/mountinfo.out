@@ -1,0 +1,57 @@
+579 261 8:48 / / ro,nosuid,nodev,relatime - ext4 /dev/sdd rw,discard,errors=remount-ro,data=ordered
+580 579 0:2 /init /init ro,nosuid,nodev - rootfs rootfs rw,size=3979976k,nr_inodes=994994
+581 579 0:6 / /dev ro,nosuid,nodev,relatime master:14 - devtmpfs none rw,size=3979976k,nr_inodes=994994,mode=755
+582 581 0:62 / /dev/pts ro,nosuid,nodev,noexec,noatime master:17 - devpts devpts rw,gid=5,mode=620,ptmxmode=000
+583 581 0:65 / /dev/shm ro,nosuid,nodev,noatime master:20 - tmpfs none rw
+589 581 0:71 / /dev/hugepages ro,nosuid,nodev,relatime master:27 - hugetlbfs hugetlbfs rw,pagesize=2M
+590 581 0:39 / /dev/mqueue ro,nosuid,nodev,noexec,relatime master:29 - mqueue mqueue rw
+591 579 0:24 / /sys ro,nosuid,nodev,noexec,noatime master:15 - sysfs sysfs rw
+592 591 0:25 / /sys/fs/cgroup ro,nosuid,nodev,noexec,relatime master:23 - cgroup2 cgroup2 rw,nsdelegate
+593 591 0:8 / /sys/kernel/debug ro,nosuid,nodev,noexec,relatime master:26 - debugfs debugfs rw
+594 591 0:13 / /sys/kernel/tracing ro,nosuid,nodev,noexec,relatime master:28 - tracefs tracefs rw
+595 591 0:22 / /sys/kernel/config ro,nosuid,nodev,noexec,relatime master:31 - configfs configfs rw
+596 591 0:73 / /sys/fs/fuse/connections ro,nosuid,nodev,noexec,relatime master:32 - fusectl fusectl rw
+597 579 0:61 / /proc ro,nosuid,nodev,noexec,noatime master:16 - proc proc rw
+598 597 0:35 / /proc/sys/fs/binfmt_misc ro,nosuid,nodev,relatime master:22 - binfmt_misc binfmt_misc rw
+599 579 0:63 / /run ro,nosuid,nodev master:18 - tmpfs none rw,mode=755
+600 599 0:64 / /run/lock ro,nosuid,nodev,noexec,noatime master:19 - tmpfs none rw
+601 599 0:65 / /run/shm ro,nosuid,nodev,noatime master:20 - tmpfs none rw
+602 599 0:66 / /run/user rw,nosuid,nodev,noexec,noatime master:21 - tmpfs none rw,mode=755
+603 602 0:40 /run/user /run/user ro,nosuid,nodev,relatime master:2 - tmpfs none rw
+604 603 0:82 / /run/user/1000 ro,nosuid,nodev,relatime master:322 - tmpfs tmpfs rw,size=797144k,nr_inodes=199286,mode=700,uid=1000,gid=1000
+605 599 0:70 / /run/credentials/systemd-journald.service ro,nosuid,nodev,noexec,relatime master:30 - tmpfs none ro,size=1024k,nr_inodes=1024,mode=700,noswap
+606 599 0:74 / /run/credentials/systemd-resolved.service ro,nosuid,nodev,noexec,relatime master:33 - tmpfs none ro,size=1024k,nr_inodes=1024,mode=700,noswap
+607 599 0:81 / /run/credentials/getty@tty1.service ro,nosuid,nodev,noexec,relatime master:315 - tmpfs none ro,size=1024k,nr_inodes=1024,mode=700,noswap
+608 579 0:36 / /usr/lib/wsl/drivers ro,nosuid,nodev,noatime - 9p drivers ro,aname=drivers;fmask=222;dmask=222,cache=0x5,access=client,msize=65536,trans=fd,rfd=8,wfd=8
+609 579 0:57 / /usr/lib/wsl/lib ro,nosuid,nodev,noatime - overlay none rw,lowerdir=/gpu_lib_packaged:/gpu_lib_inbox,upperdir=/gpu_lib/rw/upper,workdir=/gpu_lib/rw/work,uuid=on
+610 579 0:34 / /mnt/wsl ro,nosuid,nodev,relatime master:1 - tmpfs none rw
+611 579 0:40 / /mnt/wslg ro,nosuid,nodev,relatime master:2 - tmpfs none rw
+612 611 8:48 / /mnt/wslg/distro ro,nosuid,nodev,relatime master:3 - ext4 /dev/sdd rw,discard,errors=remount-ro,data=ordered
+613 611 0:42 /etc/versions.txt /mnt/wslg/versions.txt ro,nosuid,nodev,relatime master:24 - overlay none rw,lowerdir=/systemvhd,upperdir=/system/rw/upper,workdir=/system/rw/work,uuid=on
+614 611 0:42 /usr/share/doc /mnt/wslg/doc ro,nosuid,nodev,relatime master:25 - overlay none rw,lowerdir=/systemvhd,upperdir=/system/rw/upper,workdir=/system/rw/work,uuid=on
+615 611 0:82 / /mnt/wslg/run/user/1000 ro,nosuid,nodev,relatime master:322 - tmpfs tmpfs rw,size=797144k,nr_inodes=199286,mode=700,uid=1000,gid=1000
+616 579 0:40 /.X11-unix /tmp/.X11-unix ro,relatime master:2 - tmpfs none rw
+617 579 0:31 / /usr/lib/modules/6.18.33.2-microsoft-standard-WSL2 ro,nosuid,nodev,noatime - overlay none rw,lowerdir=/modules,upperdir=/lib/modules/6.18.33.2-microsoft-standard-WSL2/rw/upper,workdir=/lib/modules/6.18.33.2-microsoft-standard-WSL2/rw/work,uuid=on
+618 579 0:69 / /mnt/c ro,nosuid,nodev,noatime - 9p C:\134 rw,aname=drvfs;path=C:\;uid=1000;gid=1000;symlinkroot=/mnt/,cache=0x5,access=client,msize=65536,trans=fd,rfd=6,wfd=6
+619 579 0:72 / /tmp ro,nosuid,nodev - tmpfs tmpfs rw,nr_inodes=1048576
+620 619 0:40 /.X11-unix /tmp/.X11-unix ro,nosuid,nodev,relatime master:2 - tmpfs none rw
+621 581 0:89 / /dev ro,nosuid,nodev,relatime - tmpfs tmpfs rw,mode=755,uid=1000,gid=1000
+623 621 0:6 /null /dev/null rw,nosuid,relatime master:14 - devtmpfs none rw,size=3979976k,nr_inodes=994994,mode=755
+624 621 0:6 /zero /dev/zero rw,nosuid,relatime master:14 - devtmpfs none rw,size=3979976k,nr_inodes=994994,mode=755
+627 621 0:6 /full /dev/full rw,nosuid,relatime master:14 - devtmpfs none rw,size=3979976k,nr_inodes=994994,mode=755
+628 621 0:6 /random /dev/random rw,nosuid,relatime master:14 - devtmpfs none rw,size=3979976k,nr_inodes=994994,mode=755
+629 621 0:6 /urandom /dev/urandom rw,nosuid,relatime master:14 - devtmpfs none rw,size=3979976k,nr_inodes=994994,mode=755
+631 621 0:6 /tty /dev/tty rw,nosuid,relatime master:14 - devtmpfs none rw,size=3979976k,nr_inodes=994994,mode=755
+633 621 0:90 / /dev/pts rw,nosuid,noexec,relatime - devpts devpts rw,mode=620,ptmxmode=666
+634 619 0:72 / /tmp rw,nosuid,nodev - tmpfs tmpfs rw,nr_inodes=1048576
+635 634 0:40 /.X11-unix /tmp/.X11-unix ro,nosuid,nodev,relatime master:2 - tmpfs none rw
+636 634 0:72 /muse-shell-sandbox-0976f1fe-96c2-42bf-938d-fac13c84f191 /tmp/muse-shell-sandbox-0976f1fe-96c2-42bf-938d-fac13c84f191 rw,nosuid,nodev - tmpfs tmpfs rw,nr_inodes=1048576
+637 618 0:69 /Users/REDACTED/Documents/Projeto\040-\040Aratiri /mnt/c/Users/REDACTED/Documents/Projeto\040-\040Aratiri rw,nosuid,nodev,noatime - 9p C:\134 rw,aname=drvfs;path=C:\;uid=1000;gid=1000;symlinkroot=/mnt/,cache=0x5,access=client,msize=65536,trans=fd,rfd=6,wfd=6
+638 579 0:91 / /home/REDACTED/.local/share/muse/session-server ro,nosuid,nodev,relatime - tmpfs tmpfs rw,mode=000,uid=1000,gid=1000
+639 579 0:92 / /home/REDACTED/.config/muse ro,nosuid,nodev,relatime - tmpfs tmpfs rw,mode=000,uid=1000,gid=1000
+640 634 0:72 /tbh-linux-helper-payload-1094-18df558468e3f37c-0-0/env-22.json /tmp/tbh-linux-helper-payload-1094-18df558468e3f37c-0-0/env-22.json ro,nosuid,nodev - tmpfs tmpfs rw,nr_inodes=1048576
+641 621 0:72 /muse-shell-sandbox-0976f1fe-96c2-42bf-938d-fac13c84f191/devshm /dev/shm rw,nosuid,nodev - tmpfs tmpfs rw,nr_inodes=1048576
+642 621 0:88 /bindfileCOlgCG//deleted /dev/.tbh-linux-sandbox ro,nosuid,nodev,relatime - tmpfs tmpfs rw,uid=1000,gid=1000
+643 579 0:88 /bindfileennmlN//deleted /etc/ssh/ssh_config ro,nosuid,nodev,relatime - tmpfs tmpfs rw,uid=1000,gid=1000
+644 579 0:88 /bindfilePOoCmN//deleted /usr/lib/systemd/ssh_config.d/20-systemd-ssh-proxy.conf ro,nosuid,nodev,relatime - tmpfs tmpfs rw,uid=1000,gid=1000
+645 597 0:93 / /proc rw,nosuid,nodev,noexec,relatime - proc proc rw
